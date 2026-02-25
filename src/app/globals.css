@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #FDFBF7;
+  --color-ink: #0A0A0A;
+  --color-cyan: #00AEEF;
+  
+  --font-space: var(--font-space-mono), "Space Mono", monospace;
+  --font-plex: var(--font-ibm-plex-mono), "IBM Plex Mono", monospace;
+}
+
+@layer base {
+  :root {
+    --paper: #FDFBF7;
+    --ink: #0A0A0A;
+    --cyan: #00AEEF;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-space-mono), "Space Mono", monospace;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Explicit grid styles for brutalist look */
+  .grid-bg {
+    background-size: 50px 50px;
+    background-image:
+      linear-gradient(to right, rgba(10, 10, 10, 0.1) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(10, 10, 10, 0.1) 1px, transparent 1px);
+  }
+
+  .border-brutal {
+    border: 1px solid var(--ink);
+  }
+
+  .divider-brutal {
+    border-bottom: 3px solid var(--ink);
+    width: 100%;
+  }
+
+  ::selection {
+    background-color: var(--cyan);
+    color: var(--ink);
+  }
+
+  /* Custom scrollbar matching brutalist theme */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--paper);
+    border-left: 1px solid var(--ink);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--ink);
+  }
+}
+
+@layer utilities {
+  .text-scramble-hidden {
+    visibility: hidden;
+  }
+  .clip-path-reveal {
+    clip-path: inset(0 100% 0 0);
+  }
+}
